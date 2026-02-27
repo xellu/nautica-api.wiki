@@ -1,6 +1,6 @@
 https://github.com/xellu/nautica-api/blob/main/nautica/services/database/xeldb.py
 
-XelDB is a lightweight, JSON-Based database with optional primary-key indexing. Data is stored using the JSON format, with additional zlib compression, into an .xdb file. This system is used for the Session service.
+XelDB is designed for lightweight storage (sessions, caching, small internal datasets). It is not intended to replace a full database like MongoDB for large scale or high workloads.
 
 # Features
 - Thread-safe operations
@@ -15,7 +15,7 @@ myDb = XelDB("users", primary_key="username")
 #              |
 #              |--- Database file path  (without ".xdb" extension)
 ```
-This code will load or create a `users.xdb` file in the root of the project, with primary_key "id". To disable primary keys, set the value to None, or don't define it at all.
+This code will load or create a `users.xdb` file in the root of the project, with primary_key "username". To disable primary keys, set the value to None, or don't define it at all.
 
 Beware, that this creates a instance for the XelDB driver, and a new thread as well. The best practice is to create a file in `src/lib` with the instance defined there. Then just import the instance from there.
 
@@ -88,9 +88,39 @@ A Lambda can also be used.
 | create(**item)             | O(1)            | Insert a new item into the database. |
 | filter(func)               | O(n)            | Filter items using a predicate function. |
 | getByProp(property, value) | O(n)            | Retrieve the first item where a property matches a value. (linear scan) |
-| getbyId(itemId)            | O(1)            | Retrieve an item by its internal `_id`. |
+| getById(itemId)            | O(1)            | Retrieve an item by its internal `_id`. |
 | setById(itemId, property, value) | O(1)      | Update a property on an item by `_id`. |
 | removeById(itemId)         | O(1)            | Remove an item by `_id`. |
 | getByKey(primary_key)      | O(1)            | Retrieve an item using the configured primary key. |
 | setByKey(primary_key, ...) | O(1)            | Update an item using the primary key. |
 | removeByKey(primary_key)   | O(1)            | Remove an item using the primary key. |
+
+# Limitations
+XelDB is designed to be lightweight and simple. It is not a replacement for a full database system. Keep the following limitations in mind:
+
+## In-Memory Storage
+- The entire database is loaded into memory
+- Large datasets will increase memory usage and may impact performance
+- Not suitable for very large collections of data
+
+## Single-Process Design
+- XelDB is intended for single-process usage
+- Running multiple processes that access the same `.xdb` file may lead to data corruption or race conditions
+- It is not designed for distributed environments
+
+## Linear Scans for Some Operations
+- `filter()` and `getByProp()` perform linear scans (`O(n)`)
+- Performance will degrade as the dataset grows
+- For frequent lookups, use a `primary_key` to enable `O(1)` access
+
+## Limited Query Capabilities
+- No advanced querying (no joins, indexing beyond primary key, aggregation pipelines, etc.)
+- Complex queries should be handled by a full database solution like MongoDB
+
+### Concurrency Scope
+- Thread-safe within a single process.
+- Does not provide cross-process locking or transaction support.
+
+### Data Type Restrictions
+- All stored data must be JSON-serializable.
+- Custom Python objects or unsupported types will raise a `ValueError`.
