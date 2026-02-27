@@ -1,4 +1,3 @@
-# Configuration
 The Config service is responsible for managing all framework and project configurations in Nautica. It handles loading, verifying, and updating JSON-based configuration files, providing both global ("nautica.config.json" file) and per-service (SubConfig) access, which you can define in the global config.
 
 ## Features
