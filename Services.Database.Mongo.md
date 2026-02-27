@@ -3,7 +3,7 @@ https://github.com/xellu/nautica-api/blob/main/nautica/services/database/mongo.p
 # Features
 The `MongoDBWrapper` is, as it's name suggests, a wrapper for MongoDB. It handles connections and provides configuration to the actual `MongoClient`.
 
-## Usage
+# Usage
 ```py
 from nautica.api import MongoDB #The MongoDBWrapper instance
 
