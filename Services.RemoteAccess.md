@@ -22,7 +22,7 @@ It is intended to be used behind a VPN you control and only if can't access the 
     //...
     "remoteAccess": {
         "enabled": false, //Enables or disabled the service
-        "accessKeys": ["your-secret-key"] //List of valid authentication keys
+        "accessKeys": ["your-secret-key"], //List of valid authentication keys
         
         "host": "127.0.0.1", //Bind address
         "port": 3711, //WebSocket Server port
