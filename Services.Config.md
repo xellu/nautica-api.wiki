@@ -97,7 +97,7 @@ Now create a file called `example.template.json` in `/src/assets`, and define a 
 {
     "simpleText": "hello world",
     "nested": {
-        "nestedText: "nested world"
+        "nestedText": "nested world"
     }
 }
 ```
