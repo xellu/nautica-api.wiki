@@ -1,10 +1,10 @@
 https://github.com/xellu/nautica-api/tree/main/nautica/services/remoteaccess
 
-Remote Access is an experimental service, which provides an alternative way to access Nautica's Shell service, even with Systemd enabled. You can use the [Nautica Remote](https://github.com/xellu/nautica-remote) electron app to connect to it.
+Remote Access is an **experimental** service, which provides an alternative way to access Nautica's Shell service, even with Systemd enabled. You can use the [Nautica Remote](https://github.com/xellu/nautica-remote) electron app to connect to it.
 
 # Disclaimer
 1. This is an experimental feature, may be subject to change at any moment.
-2. This is an internal service, used for remote access to `services.shell` and log streaming over WebSockets, and should NOT be exposed, or a part of your API.
+2. This is an internal service, used for remote access to `services.shell` and log streaming over WebSockets, and should **NOT** be exposed, or a part of your API.
 
 # Purpose
 Remote Access service provides:
