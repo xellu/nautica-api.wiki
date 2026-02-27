@@ -1,6 +1,6 @@
 The Config service is responsible for managing all framework and project configurations in Nautica. It handles loading, verifying, and updating JSON-based configuration files, providing both global ("nautica.config.json" file) and per-service (SubConfig) access, which you can define in the global config.
 
-## Features
+# Features
 - Automatically creates a default file for `nautica.config.json` if it is missing
 - Verifies that all required keys are present in the configuration
 - Supports nested key access using dot-notation (e.g. "framework.devMode")
@@ -8,7 +8,7 @@ The Config service is responsible for managing all framework and project configu
 - Provides a per-service SubConfig interface for loading, reading, and writing individual configuration files.
 - Automatic updates to config files to ensure missing keys are added from templates.
 
-## Global Config
+# Global Config
 `nautica.config.json`
 ```jsonc
 {
@@ -53,7 +53,7 @@ The Config service is responsible for managing all framework and project configu
     }
 }
 ```
-### Usage
+## Usage
 To get access to global config values, first import the ConfigManager instance:
 ```py
 from nautica.api import Config
@@ -72,7 +72,7 @@ Core.Config.getMaster("framework.devMode")
 ```
 this reads the value from a key defined under "framework", called "devMode". It can be nested as many times as needed - for example `services.sessions.enabled` would also work
 
-## Per-Service Configuration
+# Per-Service Configuration
 To use per-service configs, first define it inside the global config `nautica.config.json` as follows:
 
 ```js
@@ -101,8 +101,8 @@ Now create a file called `example.template.json` in `/src/assets`, and define a 
 ```
 After restarting Nautica (with `preloadConfigs` enabled) it will generate a `example.config.json` file in the root of your project. If preloadConfigs is not enabled, it'll create only once it's needed in the code.
 
-### Usage
-#### Reading a value
+## Usage
+### Reading a value
 To read a value from a SubConfig, you can use `get`, `__call__` or `__getitem__` methods:
 ```py
 from nautica.api import Config
@@ -126,7 +126,7 @@ Config("example")["nested.nestedText"] # --> "nested world"
 ```
 Even when using `__getitem__` on a key that doesn't exist (for example `Config("example")["unknownText"]`), no exceptions will be thrown - instead, if a key doesn't exist, in every case it just returns `None`
 
-#### Writing a value
+### Writing a value
 For updating configs, there are 2 methods - `set` and `__setitem__`. There is also a `save` method, which gets called, each time a value is updated
 ```py
 from nautica.api import Config
@@ -135,7 +135,7 @@ Config("example").set("simpleText", "simple world")
 Config("example")["nested.nestedText"] = "nested world 2"
 ```
 
-#### Additional Features
+### Additional Features
 `SubConfig.load()` -> None
 - Loads the configuration from a file (creates it from a template if it doesn't exist). Called on startup if `framework.preloadConfigs` is enabled, or on the first call of `Config(config_id)`
 
