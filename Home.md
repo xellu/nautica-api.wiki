@@ -1,25 +1,94 @@
-# What is Nautica?
-Nautica is a full backend platform for Python. It comes with an HTTP and WebSocket server, config system, logging, database support (MongoDB+custom), and other built-in tools all in one framework. Routes are based on file and function names, similar to SvelteKit, with shared code folder (src/lib) for reusable code.
+# Nautica V3
 
-I made it to get rid of boilerplate and make shipping code more efficient and faster, while also allowing for updates to the code, without any changes to the server itself (which wasn't the case for my other projects).
+Nautica V3 _(also referred to as Nautica API, Nautica3, N3)_ is a modular application framework built around a service registry. It provides you with a structured way to manage components of your applications, such as HTTP or Socket servers, background workers, etc.
 
-# Installation
-> Nautica does not have any official PyPI package. To install, firstly download the [latest release](https://github.com/xellu/nautica-api/releases/latest) (or whichever version you need).
-- From release 2.2.0 we're using FastAPI. If you wish to use Flask, download a prior version - But be aware, that these docs may not cover pre v2.2.0 features, or be wrong. 
+> N3 is not just an HTTP framework — the HTTP server is one of many services. It's designed for applications that need to coordinate multiple components at once.
 
-1. Paste the "nautica" directory/folder into the root of your project.
-2. After, run `python3 -m nautica` (or `py -m nautica`, if you are on Windows), on your first start-up it should generate project files.
-3. When project files have been generated, stop the server usingg CTRL+C or by writing "stop" into the terminal
+## What's Included
+- **Service Registry** with dependency resolver
+- **Lifecycle hooks** for install, start and shutdown
+- TOML **Config system** with key management
+- **Logger** with file output and memory
+- **Shell** for interacting with services
+- **TUI** for live logs, thread and worker inspection _(optional)_
+- **Plugin system** for extending projects without modifying core code
+- **HTTP API** built on Starlette + Uvicorn
 
-Your project directory should look something like this:
-```js
-├───.logs //all log files will be found here
-├───src 
-│   ├───assets //for config templates, favicons, etc.
-│   ├───lib //libraries and shared code
-│   └───routes //actual code for each server, auto-loads on startup
-│       ├───http
-│       └───ws
-└───nautica.config.json //your main config file
+---
+
+I made N3 because I was solving the same problems in my projects, those being: configs, logging, figuring out startup orders, not to mention the validation boilerplate on every route. Because of this I made Nautica V2, which solved many of these issues, and V3 to improve on the idea.
+
+## How HTTP API Compares
+
+### Benchmark Performance
+
+| Library | Requests/Second | Avg Latency | Overall |
+| --- | --- | --- | --- |
+| Nautica3 | `2271` | `4.4ms` | - |
+| FastAPI | `2259` | `4.4ms` | 0.5% slower |
+| Flask | `75` | `132.6ms` | 96% slower |
+
+*Ran with 10 workers, for 10 seconds. Nautica3 matches FastAPI despite running additional middleware, requirement parsing, and logging on every request.*
+
+### Code Complexity
+
+Similarly to SvelteKit, Nautica defines the route names for you. This helps to reduce boilerplate (see Flask and FastAPI examples), improve readability, and helps with naming conventions
+
+#### Nautica3
+```py
+# file: src/http/api/v1/auth.py
+from napi.http import HTTP, Context, Reply
+from somewhere import username, password
+
+@HTTP.POST()
+@HTTP.Require(body = {"username": str, "password": str})
+def login(ctx: Context):
+    if ctx.body["username"] == username and ctx.body["password"] == password:
+        return Reply(ok=True)
+    return Reply(ok=False, error="Invalid credentials"), 401
 ```
 
+#### Flask
+```py
+# file: main.py
+from flask import Flask, request
+from flask.blueprints import Blueprint
+import json
+from somewhere import username, password
+
+app = Flask(__name__)
+v1auth = Blueprint("v1auth", __name__, url_prefix="/api/v1/auth")
+
+@v1auth.post("/login")
+def login():
+    data = request.get_json(silent=True) or {}
+    if data.get("username") == username and data.get("password") == password:
+        return json.dumps({"ok": True})
+    return json.dumps({"ok": False, "error": "Invalid credentials"}), 401
+
+app.register_blueprint(v1auth)
+app.run(port=8101)
+```
+
+#### FastAPI
+```py
+# file: main.py
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+import uvicorn
+from somewhere import username, password
+
+app = FastAPI()
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+@app.post("/api/v1/auth/login")
+def login(body: LoginRequest):
+    if body.username == username and body.password == password:
+        return {"ok": True}
+    raise HTTPException(status_code=401, detail="Invalid credentials")
+
+uvicorn.run(app, port=8101)
+```
