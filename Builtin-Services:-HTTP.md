@@ -225,6 +225,8 @@ Value must match the provided regex pattern:
 @HTTP.Require(body = {"username": Require.RegExMatch(r"^[a-zA-Z0-9_]{3,20}$")})
 ```
 
+Learn more at: https://github.com/xellu/nautica-api/wiki/Requirement-Validators
+
 ## File Uploads
 
 Use `Require.File` in the `files` field to handle multipart file uploads. Only `Require.File` can be used in `files`, and `Require.File` can only be used in `files`
