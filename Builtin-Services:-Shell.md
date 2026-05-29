@@ -88,22 +88,7 @@ Mode set to debug
 > setmode invalid
 Command failed to execute: Argument <mode> does not match anyOf(debug, production)
 ```
-
-### Custom Validators
-You can create custom validators
-```py
-from nautica.models.Requirements import AnyOf
-
-class ManualAutoOptions(AnyOf):
-    def __init__(self):
-        Requirement.__init__(self) #dont run AnyOf's init
-
-    @property
-    def options(self):
-        return list(Services["Shell"].handlers.keys()) # returns a list of available commands on demand
-    
-    def __str__(self):
-        return "command"
+Learn more at: https://github.com/xellu/nautica-api/wiki/Requirement-Validators
 
 @RegisterCommand(
     "man", "Shows details about a command",
