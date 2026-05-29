@@ -1,17 +1,22 @@
-# Nautica V3
-
 Nautica V3 _(or N3)_ is a backend platform for Python. It gives you a managed runtime environment with a service registry, lifecycle system, CLI, and built-in 
 tools, saving you time from putting your app together and more time building it.
 
-# What's Included
-- **Service Registry** with dependency resolver
-- **Lifecycle hooks** for install, start and shutdown
-- TOML **Config system** with key management
-- **Logger** with file output and memory
-- **Shell** for interacting with services
-- **TUI** for live logs, thread and worker inspection _(optional)_
-- **Plugin system** for extending projects without modifying core code
-- Many Built-in **Services**, including **HTTP API**
+***
+
+# Quick Reference
+
+- [Service Registry](https://github.com/xellu/nautica-api/wiki/Service-Registry)
+- Built-in Services
+  - [HTTP API](https://github.com/xellu/nautica-api/wiki/Builtin-Services:-HTTP)
+  - [WebSocket API](https://github.com/xellu/nautica-api/wiki/Builtin-Services:-WebSockets)
+  - [Shell](https://github.com/xellu/nautica-api/wiki/Builtin-Services:-Shell)
+- Managers
+  - [Log Manager](https://github.com/xellu/nautica-api/wiki/Log-Manager)
+  - [Config Manager](https://github.com/xellu/nautica-api/wiki/Config-Manager)
+  - [Schedule Manager](https://github.com/xellu/nautica-api/wiki/Schedule-Manager)
+  - [Memory Manager](https://github.com/xellu/nautica-api/wiki/Memory-Manager)
+- [Requirement Validators](https://github.com/xellu/nautica-api/wiki/Requirement-Validators)
+- [CLI Reference](https://github.com/xellu/nautica-api/wiki/CLI-Reference)
 
 ***
 
@@ -28,4 +33,3 @@ nautica create my-project
 cd my-project
 nautica run
 ```
-> Learn how to use the CLI here: https://github.com/xellu/nautica-api/wiki/CLI-Reference
