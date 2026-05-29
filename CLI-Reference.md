@@ -6,14 +6,14 @@ Nautica3 comes with a built-in CLI for managing your projects
 ```bash
 nautica create my-project
 cd my-project
-nautica run .
+nautica run
 ```
 
 To set up an existing project:
 ```bash
 cd my-project
 nautica install
-nautica run .
+nautica run
 ```
 
 # Commands
@@ -45,6 +45,6 @@ Checks that needed config files are present, `onInstall()` on all registered ser
 > Should be ran after cloning an existing N3 project, or after adding new services.
 
 ## run
-- Usage: `nautica run <path>`
+- Usage: `nautica run [path]`
 
-Starts a Nautica3 project. Pass `.` to run the project in the current directory.
+Starts a Nautica3 project.
