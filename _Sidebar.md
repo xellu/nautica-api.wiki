@@ -1,3 +1,5 @@
+- [Home](https://github.com/xellu/nautica-api/wiki)
+- [CLI Reference](https://github.com/xellu/nautica-api/wiki/CLI-Reference)
 - [Service Registry](https://github.com/xellu/nautica-api/wiki/Service-Registry)
 - Built-in Services
   - [HTTP API](https://github.com/xellu/nautica-api/wiki/Builtin-Services:-HTTP)
@@ -9,4 +11,3 @@
   - [Schedule Manager](https://github.com/xellu/nautica-api/wiki/Schedule-Manager)
   - [Memory Manager](https://github.com/xellu/nautica-api/wiki/Memory-Manager)
 - [Requirement Validators](https://github.com/xellu/nautica-api/wiki/Requirement-Validators)
-- [CLI Reference](https://github.com/xellu/nautica-api/wiki/CLI-Reference)
