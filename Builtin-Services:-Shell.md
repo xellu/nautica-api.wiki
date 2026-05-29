@@ -90,16 +90,6 @@ Command failed to execute: Argument <mode> does not match anyOf(debug, productio
 ```
 Learn more at: https://github.com/xellu/nautica-api/wiki/Requirement-Validators
 
-@RegisterCommand(
-    "man", "Shows details about a command",
-    CommandRequirements(
-        args = {"command": ManualAutoOptions()} # will always have access to currently registered commands, even if they update
-    )
-)
-def manual(command: str = None): ...
-```
-
-
 # Flags
 Flags are optional boolean switches prefixed with `--`:
 
