@@ -105,3 +105,34 @@ class MyService(Service):
 
 > Use `Config.New()` for your own config files, and `Config.Update()` when 
 > adding keys to an existing one like `nautica`.
+
+# Built-in Config Reference
+## nautica (config.n3)
+| Key | Default | Description |
+| --- | --- | --- |
+| `nautica.debug` | `true` | Enables debug mode and debug log output |
+| `services.http` | `false` | Enables the HTTP server |
+| `services.shell` | `true` | Enables the shell |
+| `http.host` | `127.0.0.1` | Server host |
+| `http.port` | `8100` | Server port |
+| `http.realIPHeader` | `""` | Header to read real client IP from |
+| `http.static.enabled` | `false` | Serve static files |
+| `http.static.endpoint` | `/static` | Static files endpoint |
+| `http.static.directory` | `/path/to/directory` | Static files directory |
+| `http.cors.enabled` | `false` | Enable CORS |
+| `http.cors.origins` | `["*"]` | Allowed origins |
+| `http.cors.methods` | `["*"]` | Allowed methods |
+| `http.cors.headers` | `["*"]` | Allowed headers |
+| `http.cors.credentials` | `false` | Allow credentials |
+| `http.websockets` | `false` | Enable WebSocket support |
+| `shell.systemdMode` | `false` | Disable console input for systemd |
+| `shell.gui` | `false` | Use TUI renderer |
+| `shell.guiTheme` | `frost` | TUI theme |
+
+## package (package.n3)
+| Key | Default | Description |
+| --- | --- | --- |
+| `name` | directory name | Project name |
+| `version` | `1.0.0` | Project version |
+| `description` | `A Nautica3 Project` | Project description |
+| `author` | current user | Project author(s) |
