@@ -50,7 +50,7 @@ Service.Export(MyService, srcDir="myservice") # creates folder "src/myservice"
 ## Adding Dependencies
 If your service depends on another, use `depends_on` to make sure it starts first. Nautica will always boot dependencies before your service:
 ```py
-Service.Export(MyService, depends_on=["HTTPRouter"] # This way HTTP Router will be always available
+Service.Export(MyService, depends_on=["HTTPRouter"]) # This way HTTP Router will be always available
 ```
 
 # Plugins
