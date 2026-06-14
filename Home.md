@@ -1,4 +1,4 @@
-Nautica V3 _(or N3)_ is a backend platform for Python. It gives you a managed runtime environment with a service registry, lifecycle system, CLI, and built-in 
+Nautica V3 is a backend platform for Python. It gives you a managed runtime environment with a service registry, lifecycle system, CLI, and built-in 
 tools, saving you time from putting your app together and giving you more time building it.
 
 ***
@@ -29,7 +29,9 @@ pip install nautica
 
 To create a new project, simply run
 ```bash
-nautica create my-project
+nautica create my-project --demo
 cd my-project
+nautica install
 nautica run
 ```
+*Remove the `--demo` flag if you want just the project layout*
