@@ -116,6 +116,8 @@ class MyService(Service):
 | `http.host` | `127.0.0.1` | Server host |
 | `http.port` | `8100` | Server port |
 | `http.realIPHeader` | `""` | Header to read real client IP from |
+| `http.includeSchema` | `true` | Include request schema in error responses |
+| `http.docs` | `false` | Expose OpenAPI Docs at `/nautica:docs` |
 | `http.static.enabled` | `false` | Serve static files |
 | `http.static.endpoint` | `/static` | Static files endpoint |
 | `http.static.directory` | `/path/to/directory` | Static files directory |
@@ -123,6 +125,7 @@ class MyService(Service):
 | `http.cors.origins` | `["*"]` | Allowed origins |
 | `http.cors.methods` | `["*"]` | Allowed methods |
 | `http.cors.headers` | `["*"]` | Allowed headers |
+| `http.cors.exposeHeaders` | `[]` | List of exposed headers |
 | `http.cors.credentials` | `false` | Allow credentials |
 | `http.websockets` | `false` | Enable WebSocket support |
 | `shell.systemdMode` | `false` | Disable console input for systemd |
