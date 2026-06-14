@@ -20,11 +20,12 @@ Service.Export(MyService)
 | `onStart(registry)` | After `onSetup` | For starting servers, threads, etc. |
 | `onClose(reason)` | On shutdown | Clean up resources, stop threads |
 | `isEnabled()` | Before `onSetup` | Optional, return a boolean indicating if the service is enabled |
-> `isEnabled` is implemented **automatically**. Override to implement custom logic. **To keep built-in logic, add `super().isEnabled()`.**
+> By default, `isEnabled()` automatically registers a toggle in `config.n3` under `services.<servicename>` and reads from it. Override to add custom logic, or call `super().isEnabled()` to combine both.
+
 
 # Accessing Other Services
-The `registry` argument in `onStart` gives you access to other running services.
-You can also use `Services.Get()` from anywhere outside of `onStart`:
+The `registry` argument in `onStart` & `onSetup` gives you access to other running services.
+You can also use `Services.get(str)`/`Services[str]` from anywhere outside of `onStart`, `onSetup`:
 
 ```py
 from nautica import Service, Services
