@@ -314,7 +314,7 @@ By enabling the `strict` mode:
 )
 ...
 ```
-You'll enforce the output schema, meaning if a malformed response is detected, the request will fail.
+You'll enforce the output schema, meaning if a malformed response is detected, the request will fail. Otherwise the reply models are used for OpenAPI generation only.
 
 `dict`s, `type`s and [`Requirement`s](https://github.com/xellu/nautica-api/wiki/Builtin-Services%3A-HTTP#validators) are all valid shapes for the ReplyModel
 
@@ -406,6 +406,10 @@ async def users(ctx: Context):
 
 
 @HTTP.GET("/{username:str}")
+@HTTP.Responses(
+    ReplyModel(200, {"age": int, "role": str}),
+    Error(StatusCodes.NOT_FOUND)
+)
 async def get_user(ctx: Context):
     user = USERS.get(ctx.params["username"])
     if not user:
@@ -424,4 +428,5 @@ async def create_user(ctx: Context):
 
     USERS[name] = {"age": ctx.body["age"], "role": "user"}
     return Reply(), StatusCodes.CREATED
+
 ```
