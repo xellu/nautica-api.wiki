@@ -16,9 +16,11 @@ Service.Export(MyService)
 | Method | When it's called | Use for |
 | --- | --- | --- |
 | `onInstall()` | On `nautica install`, and before `onStart` | For setting up configs, directories |
-| `onStart(registry)` | On `nautica run`, after dependencies are ready | For starting threads, connecting to DBs, etc. |
+| `onSetup(registry)` | On `nautica run`, After dependencies are ready | For connecting to databases or other setup |
+| `onStart(registry)` | After `onSetup` | For starting servers, threads, etc. |
 | `onClose(reason)` | On shutdown | Clean up resources, stop threads |
-| `isEnabled()` | Before `onStart` | Return a boolean indicating if the service is enabled |
+| `isEnabled()` | Before `onSetup` | Optional, return a boolean indicating if the service is enabled |
+> `isEnabled` is implemented **automatically**. Override to implement custom logic. **To keep built-in logic, add `super().isEnabled()`.**
 
 # Accessing Other Services
 The `registry` argument in `onStart` gives you access to other running services.
@@ -53,9 +55,22 @@ If your service depends on another, use `depends_on` to make sure it starts firs
 Service.Export(MyService, depends_on=["HTTPRouter"]) # This way HTTP Router will be always available
 ```
 
+By adding `?` at the end, you can make the dependency **optional**:
+```py
+Service.Export(MyService, depends_on=["HTTPRouter?"] # Will not crash on start if the dependency is missing
+```
+
+When you need a dependency to start **after** (not before), you can use `:after`:
+```py
+Service.Export(MyService, depends_on=["HTTPServer:after"])
+# This will make sure that the HTTP Server starts after your service
+
+Service.Export(MyService, depends_on=["HTTPServer:after?"]) # This works too
+```
+
 # Plugins
 Services placed in the `plugins/` directory are automatically imported when the project starts.
-Create a `.py` file, define your service and call `Service.Export()`
+Create a `.py` file, define your service and call `Service.Export()`. To install plugins from the [Package Registry](https://napm.xellu.xyz/), use `nautica install <package name>`
 
 # Full Example
 ```py
@@ -69,24 +84,19 @@ class MyService(Service):
         self.running = False
 
     def onInstall(self):
-        Config.Update("nautica",
-            ConfigBuilder()
-                .add("services.myservice", True, comment="Enable MyService")
-                .build()
-        )
         Config.New("myservice",
             ConfigBuilder()
                 .add("interval", 5, comment="Task interval in seconds")
                 .build()
         )
 
-    def isEnabled(self):
-        return Config("nautica")["services.myservice"]
+    def onSetup(self, registry):
+        self.thread = threading.Thread(target=self._run, daemon=True)
 
     def onStart(self, registry):
         self.running = True
-        self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
+
         Logger.ok("MyService started")
 
     def onClose(self, reason):
