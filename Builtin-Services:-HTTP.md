@@ -101,21 +101,23 @@ return Reply(ok=True, user="Martin")
 
 ## JSON Array
 
-Pass positional arguments to return a JSON array:
+Pass positional arguments into `Reply.list` to return a JSON array:
 
 ```py
-return Reply("Martin", "Lucy")
-# ["Martin", "Lucy"]
+return Reply.list("Martin", "Lucy")
+# OR
+return Reply("Martin", "Lucy").asList()
+
+#Outputs: ["Martin", "Lucy"]
 ```
-> Mixing positional and keyword arguments raises a `TypeError`.
+*Non-empty list replies will get serialized even without `.asList()`. But we recommend you to use it anyway, as empty lists will get serialized into a `dict` instead of a `list`*
 
 ## With a Status Code
 Return a tuple of `(Reply, status_code)`:
 
 ```py
-return Reply(error="Not found"), 404
+return Reply(), 201
 ```
-
 
 ## Setting Headers
 
@@ -142,6 +144,16 @@ return r
 
 ***
 
+## Additional Reply Formats
+You can also use the Starlette's reponses:
+- `Reply.plainText` -> PlainTextResponse
+- `Reply.html` -> HTMLResponse
+- `Reply.stream` -> StreamingResponse
+- `Reply.file` -> FileResponse
+- `Reply.redirect` -> RedirectResponse
+
+But by using this, you'll lose response model validation and access to `SetHeader`, `SetCookie`, etc.
+
 # Errors
 
 Raise `Error` to return an error response. It can be raised anywhere in the handler, including nested functions
@@ -154,7 +166,7 @@ async def get_user(ctx: Context):
     raise Error(StatusCodes.NOT_FOUND, "User not found")
 ```
 
-```pyt
+```py
 Error(
     status_code,          # HTTP status code, default 400
     errorMessage=None,    # Message, falls back to standard HTTP message
