@@ -69,7 +69,8 @@ All items in a list has to match the type of object.
 ```py
 ListOf(str) # All items have to be a string
 ListOf(int, max_length = 10) # Only integers, 10 items max
-ListOf({"name": str", "age": int}, min_length = 5, max_length = 10) # Only dicts with 'name:str' and 'age:int'; 5-10 items
+ListOf({"name": str, "age": int}, min_length = 5, max_length = 10) # Only dicts with 'name:str' and 'age:int'; 5-10 items
+ListOf(AnyTypeOf(str, int)) # This also works
 ```
 
 # Using Validators
