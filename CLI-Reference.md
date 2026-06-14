@@ -59,3 +59,49 @@ Removes a specified package from the project
 - Usage: `nautica run [path]`
 
 Starts a Nautica3 project.
+
+***
+
+## Package
+
+### package create
+- Usage: `nautica package create <name>`
+
+Creates an empty Nautica3 package
+
+### package env
+- Usage: `nautica package env`
+
+Creates a testing environment for your package. *If an environment already exists, it'll be re-created.*
+
+> The env (under `.testenv/`) is an empty nautica project under the hood, you can install dependencies, and more.
+
+### package envinstall
+- Usage: `nautica package envinstall`
+
+Runs `nautica install` in the test environment
+
+### package envclean
+
+Cleans up the environment by deleting logs and configs
+
+### package test
+- Usage: `nautica package test`
+
+Clones your package into `.testenv/plugins/` and starts the testing environment
+
+### package publish
+- Usage: `nautica package publish`
+
+Publishes your package to the [package registry](https://napm.xellu.xyz/).
+*You may be prompted to log in*
+
+> Don't forget to change the package version before publishing. Duplicates aren't allowed.
+
+### package registry
+- Usage: `nautica package registry [url]`
+
+If a URL is provided, will switch to a different package registry. Otherwise it will list all available registries.
+
+
+When you switch, package publishing and downloading will only be done from **that specific** registry.
