@@ -198,8 +198,9 @@ Use `@HTTP.Require()` to declare the expected shape of an incoming request. If t
 async def example(ctx: Context):
     ...
 ```
+*Note that schemas can be nested*
 
-All fields are optional, only declare what your route actually needs.
+All undefined fields are optional, only declare what your route actually needs.
 
 ## Validators
 
@@ -269,9 +270,11 @@ async def upload_avatar(ctx: Context):
 ### Size Helpers
 
 ```python
-Require.File.KB(128)   # 128 * 1024 bytes
-Require.File.MB(2)     # 2 * 1024 * 1024 bytes
-Require.File.GB(1)     # 1 * 1024 * 1024 * 1024 bytes
+from napi.http.Require import File
+
+File.KB(128)   # 128 * 1024 bytes
+File.MB(2)     # 2 * 1024 * 1024 bytes
+File.GB(1)     # 1 * 1024 * 1024 * 1024 bytes
 ```
 
 ### `AttachedFile`
@@ -285,6 +288,35 @@ Files in `ctx.files` are `AttachedFile` instances:
 | `file.size` | File size in bytes (updated on read) |
 | `await file.read()` | Returns file contents as `bytes` |
 | `await file.save(path)` | Saves file to the given path |
+
+***
+
+# Response Validation
+Like how `@HTTP.Require` checks what's coming **in**, `@HTTP.Responses(...)` does the same for **outgoing** traffic.
+
+```py
+@HTTP.GET()
+@HTTP.Responses(
+    ReplyModel(200, {"username": str, "age": int}),
+    Error(StatusCodes.UNAUTHORIZED) # or 401
+)
+def get_user(ctx: Context):
+    ...
+```
+This allows you to define all possible responses with the corresponding status code. 
+
+By enabling the `strict` mode:
+```py
+@HTTP.GET()
+@HTTP.Responses(
+    ...,
+    strict = True
+)
+...
+```
+You'll enforce the output schema, meaning if a malformed response is detected, the request will fail.
+
+`dict`s, `type`s and [`Requirement`s](https://github.com/xellu/nautica-api/wiki/Builtin-Services%3A-HTTP#validators) are all valid shapes for the ReplyModel
 
 ***
 
