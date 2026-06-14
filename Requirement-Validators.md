@@ -3,9 +3,11 @@ requirements and shell command arguments to validate and reject data before
 it reaches your handler code.
 
 ```py
-from nautica.models.Requirements import (
-    AnyOf, AnyTypeOf, ExactMatch, RegExMatch, File
+from napi.Require import (
+    AnyOf, AnyTypeOf, ExactMatch, RegExMatch, File, ListOf
 )
+# OR napi.http.Require
+# Source: nautica.models.Requirements
 ```
 
 # Built-in Validators
@@ -61,6 +63,15 @@ File.MB(2)    # 2 megabytes
 File.GB(1)    # 1 gigabyte
 ```
 
+## `ListOf(obj, min_length, max_length)`
+All items in a list has to match the type of object.
+
+```py
+ListOf(str) # All items have to be a string
+ListOf(int, max_length = 10) # Only integers, 10 items max
+ListOf({"name": str", "age": int}, min_length = 5, max_length = 10) # Only dicts with 'name:str' and 'age:int'; 5-10 items
+```
+
 # Using Validators
 
 ## In HTTP Routes
@@ -113,9 +124,15 @@ You can define your own validators by extending `Requirement`:
 from nautica.models.Requirements import Requirement
 
 class MyValidator(Requirement):
-    def isValid(self, content) -> bool:
+    def isValid(self, content) -> bool: # The validation logic
         return content == "hello"
-    
+ 
+    def toComponent(self) -> dict: # For OpenAPI Docs generation
+         return {
+            "type": "string",
+            "enum": ["hello"]
+        }
+
     def __str__(self):
         return "mustBeHello"
 ```
@@ -123,6 +140,7 @@ class MyValidator(Requirement):
 | Method | Required | Description |
 | --- | --- | --- |
 | `isValid(content)` | Yes | Return `True` if valid, `False` otherwise |
+| `toComponent()` Recommended | Return `dict`, with a valid OpenAPI schema |
 | `__str__()` | Recommended | Shown in error messages when validation fails |
 
 Custom validators work anywhere a built-in validator would:
@@ -196,4 +214,5 @@ async def get_service_info(ctx: Context):
 | `ExactMatch(match)` | Value must equal exactly | HTTP, Shell |
 | `RegExMatch(pattern)` | Value must match regex | HTTP, Shell |
 | `File(max_size, mime)` | File upload validation | HTTP only |
+| `ListOf(obj, min_length, max_length)` | Items must match validator or type | HTTP, Shell |
 | Custom `Requirement` | Define your own rules | HTTP, Shell |
