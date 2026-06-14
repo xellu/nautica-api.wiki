@@ -3,7 +3,7 @@ https://github.com/xellu/nautica-api/tree/main/nautica/services/builtins/http
 Nautica3's HTTP API is provided by `napi.http`. It is built on top of Starlette and Uvicorn, and uses a file-based routing convention inspired by SvelteKit. Route paths are derived from the file's location under `src/http/`, so you don't need to declare them manually.
 
 ```py
-from napi.http import HTTP, Context, Reply, Error, Require, StatusCodes
+from napi.http import HTTP, Context, Reply, Error, Require, ReplyModel, StatusCodes
 ```
 
 ***
