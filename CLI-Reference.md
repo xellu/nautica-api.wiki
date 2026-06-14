@@ -2,6 +2,8 @@ https://github.com/xellu/nautica-api/tree/main/nautica/cli
 
 Nautica 3 comes with a built-in CLI for managing your projects
 
+> **Note:** `napi` is an alias for `nautica`, and can be used interchangeably 
+
 # Quick Start
 ```bash
 nautica create my-project
