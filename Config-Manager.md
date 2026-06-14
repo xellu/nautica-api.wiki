@@ -10,7 +10,8 @@ Nautica creates two config files at the root of your project automatically:
 | File | ID | Description |
 | --- | --- | --- |
 | `config.n3` | `nautica` | Core Nautica settings |
-| `package.n3` | `package` | Project metadata |
+| `package-lock.n3` | `lock` | List of installed packages |
+| `project.n3` | `projectdev` | Config for package development |
 
 These are the only configs that live at the project root. All other configs 
 are created under `config/`.
@@ -116,6 +117,8 @@ class MyService(Service):
 | `http.host` | `127.0.0.1` | Server host |
 | `http.port` | `8100` | Server port |
 | `http.realIPHeader` | `""` | Header to read real client IP from |
+| `http.logRequests` | `true` | Log even non-error requests | 
+| `http.websockets` | `false` | Enable WebSocket support |
 | `http.includeSchema` | `true` | Include request schema in error responses |
 | `http.docs` | `false` | Expose OpenAPI Docs at `/nautica:docs` |
 | `http.static.enabled` | `false` | Serve static files |
@@ -127,15 +130,14 @@ class MyService(Service):
 | `http.cors.headers` | `["*"]` | Allowed headers |
 | `http.cors.exposeHeaders` | `[]` | List of exposed headers |
 | `http.cors.credentials` | `false` | Allow credentials |
-| `http.websockets` | `false` | Enable WebSocket support |
 | `shell.systemdMode` | `false` | Disable console input for systemd |
 | `shell.gui` | `false` | Use TUI renderer |
 | `shell.guiTheme` | `frost` | TUI theme |
 
-## package (package.n3)
+## projectdev (project.n3)
 | Key | Default | Description |
 | --- | --- | --- |
-| `name` | directory name | Project name |
-| `version` | `1.0.0` | Project version |
-| `description` | `A Nautica3 Project` | Project description |
-| `author` | current user | Project author(s) |
+| `name` | `pwd` | Project name, `a-z0-9._-` |
+| `version` | `1.0.0` | Semantic Version |
+| `dependsOn` | `[]` | Dependency packages (names from registry) |
+| `pyPackages` | `[]` | PyPI dependencies (names from PyPI) |
