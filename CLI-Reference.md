@@ -20,7 +20,7 @@ nautica run
 
 # Commands
 ## create
-- Usage: `nautica create <name>`
+- Usage: `nautica create <name> [--demo]`
 
 Creates a new Nautica3 project in a new directory with the given name.
 **Generated project tree:**
@@ -37,6 +37,7 @@ new-project/
 ```
 
 After creating a project, `cd` into it and run `nautica run .` to start it.
+> If ran with `--demo` flag, the HTTP server will be enabled automatically, and example routes will be created.
 
 ## install
 - Usage: `nautica install [package]` (or `nautica i [package]`)
