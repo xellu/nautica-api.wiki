@@ -50,6 +50,7 @@ from napi.http import HTTP
 def hello():
     return "hello world"
 ```
+with `http.logRequests` in `config.n3` disabled
 
 ### FastAPI
 ```py
