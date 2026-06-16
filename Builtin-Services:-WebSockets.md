@@ -48,11 +48,11 @@ Every handler receives a `Context` object as its first argument. This context is
 
 ```py
 @WS.OnConnect()
-def on_connection(ctx: Context):
+async def on_connection(ctx: Context):
     ctx.hello = "Hello World!" # Set a value
     
 @WS.OnPacket("getHello")
-def get_hello(ctx: Context, data: any):
+async def get_hello(ctx: Context, data: any):
     return ctx.hello # This works, because Context persists across handlers
 ```
 
@@ -73,7 +73,7 @@ To return an error, use the `Error` class from `napi.ws`
 from napi.ws import WS, Context, Error
 
 @WS.OnPacket("evilHello")
-def evil_hello(ctx: Context, data):
+async def evil_hello(ctx: Context, data):
     raise Error("This is an error!")
 ```
 This returns a structured error packet:
