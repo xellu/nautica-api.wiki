@@ -4,7 +4,7 @@ it reaches your handler code.
 
 ```py
 from napi.Require import (
-    AnyOf, AnyTypeOf, ExactMatch, RegExMatch, File, ListOf
+    AnyOf, AnyTypeOf, ExactMatch, RegExMatch, File, ListOf, Optional
 )
 # OR napi.http.Require
 # Source: nautica.models.Requirements
@@ -72,6 +72,14 @@ ListOf(int, max_length = 10) # Only integers, 10 items max
 ListOf({"name": str, "age": int}, min_length = 5, max_length = 10) # Only dicts with 'name:str' and 'age:int'; 5-10 items
 ListOf(AnyTypeOf(str, int)) # This also works
 ```
+
+## `Optional(value)`
+Returns either the data type/schema provided, or `None` if missing.
+
+```py
+Optional(bool) # Can be True, False or missing (None)
+Optional(str) # String or None
+Optional({"age": int}) # Dict containing 'age' (`int`) or None
 
 # Using Validators
 
