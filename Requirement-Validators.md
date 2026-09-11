@@ -80,6 +80,7 @@ Returns either the data type/schema provided, or `None` if missing.
 Optional(bool) # Can be True, False or missing (None)
 Optional(str) # String or None
 Optional({"age": int}) # Dict containing 'age' (`int`) or None
+```
 
 # Using Validators
 
