@@ -93,7 +93,7 @@ class MyService(Service):
     def onInstall(self):
         Config.Update("myservice",
             ConfigBuilder()
-                .add("ratelimits.enable", True, comment="Enable Ratelimiting")
+                .add("feature.enable", True, comment="Enable this feature")
                 .build()
         )
 ```

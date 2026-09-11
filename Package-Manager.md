@@ -31,6 +31,21 @@ nauth = "1.0.1"
 ```
 Running `nautica install` without arguments reads this file and ensures every listed package is installed at the correct version. If a version mismatch is detected, the package is re-downloaded automatically. Commit the lockfile to version control so everyone on the project gets the same package versions.
 
+# Official Packages
+Core Nautica doesn't bundle authentication or database solutions, both are available as separate first-party packages on the registry:
+
+- [`nauth`](https://napm.xellu.xyz/packages/nauth) - Authentication
+- [`mongodb`](https://napm.xellu.xyz/packages/mongodb) - MongoDB
+- [`remote-access`](https://napm.xellu.xyz/packages/remote-access) - Remote Access through a GUI client
+
+> *More packages are available at [napm.xellu.xyz](https://napm.xellu.xyz/)*
+
+```bash
+napi install nauth
+napi install mongodb
+napi install remote-access
+```
+
 # How Packages Work
 A package is a folder in `plugins/` with an `__init__.py` as the entry point. Nautica imports it automatically at startup, no registration needed aside from `Service.Export()` inside the package.
 

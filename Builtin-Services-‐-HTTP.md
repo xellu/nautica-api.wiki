@@ -395,6 +395,33 @@ StatusCodes.getMessage(404)     # "Not Found"
 
 ---
 
+# CORS
+
+Cross-Origin Resource Sharing is configured per-project in `config/http.toml`, under the `[cors]` table. It is disabled by default.
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `cors.enabled` | `false` | Enable CORS handling |
+| `cors.origins` | `["*"]` | Allowed origins (`Access-Control-Allow-Origin`); empty list blocks all origins |
+| `cors.methods` | `["*"]` | Allowed methods (`Access-Control-Request-Method`) |
+| `cors.headers` | `["*"]` | Allowed headers (`Access-Control-Request-Headers`) |
+| `cors.exposeHeaders` | `[]` | Exposed headers |
+| `cors.credentials` | `false` | Allow cookies and `Authorization` headers on cross-origin requests |
+
+```toml
+[cors]
+enabled = true
+origins = ["https://example.com"]
+methods = ["GET", "POST"]
+headers = ["*"]
+exposeHeaders = []
+credentials = false
+```
+
+> Per the CORS spec, `credentials = true` can't be combined with a wildcard (`"*"`) origin — set `cors.origins` to an explicit list when enabling credentials.
+
+---
+
 # Full Example
 
 ```python
