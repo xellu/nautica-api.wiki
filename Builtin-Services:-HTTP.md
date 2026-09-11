@@ -198,9 +198,21 @@ Use `@HTTP.Require()` to declare the expected shape of an incoming request. If t
 async def example(ctx: Context):
     ...
 ```
-*Note that schemas can be nested*
+Schemas can be nested
 
-All undefined fields are optional, only declare what your route actually needs.
+## Optional requirements
+To define a parameter that is optional, you can use `?` at the end:
+
+```py
+...
+@HTTP.Require(
+    ...
+    query = {..., "limit?": int}, ...
+)
+async def example(ctx: Context):
+    limit = ctx.query["limit"] # Integer or 'None'
+```
+Such parameters are always either the type you define, or None, if it was not provided.
 
 ## Validators
 
