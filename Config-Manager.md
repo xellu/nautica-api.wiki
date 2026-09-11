@@ -20,21 +20,16 @@ are created under `config/`.
 Use dotted key paths to read values from a config:
 
 ```py
-Config("nautica")["nautica.debug"] # True/False
-Config("nautica")["http.port"] # 8100
-Config("nautica")["http.static.directory"] # /path/to/directory
+Config("http")["port"] # 8100
+Config("http")["request.includeSchema"] # True
+Config("nautica")["nautica.debug"]
 ```
 
-You can also call it directly:
-```py
-Config("nautica")("http.port") # same as above
-```
-
-Both return `None` if the key doesn't exist
+This returns `None` if the key doesn't exist
 
 # Writing Values
 ```py
-Config("nautica")["http.port"] = 9000
+Config("http")["port"] = 9000
 ```
 
 Changes are saved automatically.
@@ -78,9 +73,8 @@ class MyService(Service):
     def onInstall(self):
         Config.New("myservice",
             ConfigBuilder()
-                .add("myservice.enabled", True, comment="Enable MyService")
-                .add("myservice.host", "127.0.0.1")
-                .add("myservice.port", 8200)
+                .add("host", "127.0.0.1")
+                .add("port", 8200)
                 .build()
         )
 ```
@@ -97,9 +91,9 @@ contribute to:
 ```py
 class MyService(Service):
     def onInstall(self):
-        Config.Update("nautica",
+        Config.Update("myservice",
             ConfigBuilder()
-                .add("services.myservice", True, comment="Enable MyService")
+                .add("ratelimits.enable", True, comment="Enable Ratelimiting")
                 .build()
         )
 ```
@@ -114,25 +108,6 @@ class MyService(Service):
 | `nautica.debug` | `true` | Enables debug mode and debug log output |
 | `services.http` | `false` | Enables the HTTP server |
 | `services.shell` | `true` | Enables the shell |
-| `http.host` | `127.0.0.1` | Server host |
-| `http.port` | `8100` | Server port |
-| `http.realIPHeader` | `""` | Header to read real client IP from |
-| `http.logRequests` | `true` | Log even non-error requests | 
-| `http.websockets` | `false` | Enable WebSocket support |
-| `http.includeSchema` | `true` | Include request schema in error responses |
-| `http.docs` | `false` | Expose OpenAPI Docs at `/nautica:docs` |
-| `http.static.enabled` | `false` | Serve static files |
-| `http.static.endpoint` | `/static` | Static files endpoint |
-| `http.static.directory` | `/path/to/directory` | Static files directory |
-| `http.cors.enabled` | `false` | Enable CORS |
-| `http.cors.origins` | `["*"]` | Allowed origins |
-| `http.cors.methods` | `["*"]` | Allowed methods |
-| `http.cors.headers` | `["*"]` | Allowed headers |
-| `http.cors.exposeHeaders` | `[]` | List of exposed headers |
-| `http.cors.credentials` | `false` | Allow credentials |
-| `shell.systemdMode` | `false` | Disable console input for systemd |
-| `shell.gui` | `false` | Use TUI renderer |
-| `shell.guiTheme` | `frost` | TUI theme |
 
 ## projectdev (project.n3)
 | Key | Default | Description |
