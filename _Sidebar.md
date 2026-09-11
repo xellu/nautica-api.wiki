@@ -2,9 +2,9 @@
 - [CLI Reference](https://github.com/xellu/nautica-api/wiki/CLI-Reference)
 - [Service Registry](https://github.com/xellu/nautica-api/wiki/Service-Registry)
 - Built-in Services
-  - [HTTP API](https://github.com/xellu/nautica-api/wiki/Builtin-Services---HTTP)
-  - [WebSocket API](https://github.com/xellu/nautica-api/wiki/Builtin-Services---WebSockets)
-  - [Shell](https://github.com/xellu/nautica-api/wiki/Builtin-Services---Shell)
+  - [HTTP API](https://github.com/xellu/nautica-api/wiki/Builtin-Services-%E2%80%90-HTTP)
+  - [WebSocket API](https://github.com/xellu/nautica-api/wiki/Builtin-Services-%E2%80%90-WebSockets)
+  - [Shell](https://github.com/xellu/nautica-api/wiki/Builtin-Services-%E2%80%90-Shell)
 - Managers
   - [Log Manager](https://github.com/xellu/nautica-api/wiki/Log-Manager)
   - [Config Manager](https://github.com/xellu/nautica-api/wiki/Config-Manager)
