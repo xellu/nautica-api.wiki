@@ -47,7 +47,7 @@ benchmark.py --url http://localhost:8100/hello --workers 10
 from napi.http import HTTP
 
 @HTTP.GET()
-def hello():
+async def hello():
     return "hello world"
 ```
 with `http.logRequests` in `config.n3` disabled
