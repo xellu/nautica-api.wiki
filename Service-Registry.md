@@ -15,7 +15,7 @@ Service.Export(MyService)
 # Lifecycle Hooks
 | Method | When it's called | Use for |
 | --- | --- | --- |
-| `onInstall()` | On `nautica install`, and before `onStart` | For setting up configs, directories |
+| `onInstall()` | On `nautica install`, and before `onSetup` (if service is enabled) | For setting up configs, directories |
 | `onSetup(registry)` | On `nautica run`, After dependencies are ready | For connecting to databases or other setup |
 | `onStart(registry)` | After `onSetup` | For starting servers, threads, etc. |
 | `onClose(reason)` | On shutdown | Clean up resources, stop threads |
