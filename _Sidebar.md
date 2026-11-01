@@ -4,6 +4,7 @@
 - Built-in Services
   - [HTTP API](https://github.com/xellu/nautica-api/wiki/Builtin-Services-%E2%80%90-HTTP)
   - [WebSocket API](https://github.com/xellu/nautica-api/wiki/Builtin-Services-%E2%80%90-WebSockets)
+  - [RPC](https://github.com/xellu/nautica-api/wiki/Builtin-Services-%E2%80%90-RPC)
   - [Shell](https://github.com/xellu/nautica-api/wiki/Builtin-Services-%E2%80%90-Shell)
 - Managers
   - [Log Manager](https://github.com/xellu/nautica-api/wiki/Log-Manager)

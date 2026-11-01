@@ -9,6 +9,7 @@ tools, saving you time from putting your app together and giving you more time b
 - Built-in Services
   - [HTTP API](https://github.com/xellu/nautica-api/wiki/Builtin-Services:-HTTP)
   - [WebSocket API](https://github.com/xellu/nautica-api/wiki/Builtin-Services:-WebSockets)
+  - [RPC](https://github.com/xellu/nautica-api/wiki/Builtin-Services:-RPC)
   - [Shell](https://github.com/xellu/nautica-api/wiki/Builtin-Services:-Shell)
 - Managers
   - [Log Manager](https://github.com/xellu/nautica-api/wiki/Log-Manager)

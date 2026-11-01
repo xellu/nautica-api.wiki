@@ -2,6 +2,8 @@ https://github.com/xellu/nautica-api/tree/main/nautica/services/builtins/websock
 
 The WebSocket API is provided by `napi.ws`. It is built on top of [HTTP API](https://github.com/xellu/nautica-api/wiki/Builtin-Services---HTTP). Like HTTP API, it also runs on Starlette + Uvicorn, and similarly uses file-based routing, derived from file's location under `src/ws/`.
 
+WebSockets are disabled by default; enable them with `plugins.websockets = true` in `config/http.toml`.
+
 ```py
 from napi.ws import WS, Context, Error
 ```

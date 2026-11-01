@@ -105,9 +105,40 @@ class MyService(Service):
 ## nautica (config.n3)
 | Key | Default | Description |
 | --- | --- | --- |
-| `nautica.debug` | `true` | Enables debug mode and debug log output |
+| `nautica.debug` | `false` | Enables debug mode and debug log output |
 | `services.http` | `false` | Enables the HTTP server |
 | `services.shell` | `true` | Enables the shell |
+
+## http (config/http.toml)
+| Key | Default | Description |
+| --- | --- | --- |
+| `host` | `127.0.0.1` | Use `0.0.0.0` to expose your app, `127.0.0.1` to keep local |
+| `port` | `8100` | Port to host the app on |
+| `request.realIPHeader` | `""` | Header containing the real client IP (e.g. `X-Real-IP`) when behind a proxy; empty uses the requesting machine's IP |
+| `request.logSuccessful` | `true` | Log all successful requests; disable to only log errors (faster) |
+| `request.includeSchema` | `true` | Include the request schema in error replies |
+| `plugins.openapi` | `false` | Auto-generate OpenAPI docs on start |
+| `plugins.websockets` | `false` | Enable [WebSocket](https://github.com/xellu/nautica-api/wiki/Builtin-Services---WebSockets) support |
+| `plugins.rpc` | `false` | Enable [RPC](https://github.com/xellu/nautica-api/wiki/Builtin-Services---RPC) over WebSockets |
+| `static.enabled` | `false` | Serve static files from a directory |
+| `static.endpoint` | `/static` | Endpoint the static directory is served on |
+| `static.directory` | `/path/to/directory` | Directory to serve |
+| `openapi.path` | `/path/to/file.yaml` | Relative path to save the OpenAPI YAML to |
+| `openapi.title` | `Nautica API` | Name shown in the docs |
+| `openapi.version` | `1.0.0` | API version |
+| `openapi.servers` | `[{url = "http://127.0.0.1", description = "Development"}]` | API hosts |
+| `rpc.endpoint` | `/rpc` | WebSocket endpoint the RPC is hosted on |
+| `rpc.generateTo` | `[]` | Paths to generate RPC clients to on start (`.ts` / `.py`) |
+| `cors.*` | | See [CORS](https://github.com/xellu/nautica-api/wiki/Builtin-Services---HTTP#cors) |
+
+## shell (config/shell.toml)
+| Key | Default | Description |
+| --- | --- | --- |
+| `systemdMode` | `false` | Disables console input, to work as a systemd service |
+| `gui.enabled` | `false` | Use the textual TUI renderer |
+| `gui.theme` | `frost` | `frost`, `catppuccin`, `nord`, `gruvbox`, `tokyo-night`, `textual-dark`, `solarized-light`, `atom-one-dark`, `atom-one-light` |
+| `gui.home.logScroll` | `true` | Show the log scroll on the TUI home screen |
+| `gui.home.threadList` | `true` | Show the thread list on the TUI home screen |
 
 ## projectdev (project.n3)
 | Key | Default | Description |

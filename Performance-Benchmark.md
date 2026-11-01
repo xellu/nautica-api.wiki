@@ -50,7 +50,7 @@ from napi.http import HTTP
 async def hello():
     return "hello world"
 ```
-with `http.logRequests` in `config.n3` disabled
+with `request.logSuccessful` in `config/http.toml` disabled
 
 ### FastAPI
 ```py

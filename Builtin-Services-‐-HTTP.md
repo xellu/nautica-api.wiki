@@ -422,6 +422,22 @@ credentials = false
 
 ---
 
+# OpenAPI Docs
+
+Nautica can auto-generate an OpenAPI 3.1 document from your routes (including their [reply models](#response-validation)) on start. It is disabled by default and configured in `config/http.toml`.
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `plugins.openapi` | `false` | Generate the OpenAPI document on start |
+| `openapi.path` | `/path/to/file.yaml` | Relative path to save the YAML document to |
+| `openapi.title` | `Nautica API` | The name shown in the docs |
+| `openapi.version` | `1.0.0` | Version of your API |
+| `openapi.servers` | `[{url = "http://127.0.0.1", description = "Development"}]` | API hosts; replace with your IP/Domain |
+
+> These settings used to live in a separate `openapi` config (and `openapi.enabled`); they are now all part of `http.toml`.
+
+---
+
 # Full Example
 
 ```python
