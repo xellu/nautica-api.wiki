@@ -104,7 +104,7 @@ Nautica can generate a typed client for all namespaces. Type hints are converted
 rpcgen ../frontend/src/lib/client.ts
 rpcgen client.py
 ```
-Only `.ts` and `.py` extensions are supported. The generators are AI generated, so review the output before relying on it.
+Only `.ts` and `.py` extensions are supported.
 
 # Shell Commands
 Available when the [Shell](https://github.com/xellu/nautica-api/wiki/Builtin-Services---Shell) service is enabled:
