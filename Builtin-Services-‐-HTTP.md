@@ -341,14 +341,14 @@ Run code before or after a specific route handler using `@HTTP.Before` and `@HTT
 If the before handler returns a value, it is sent as the response immediately and the main handler is skipped:
 
 ```python
+@HTTP.GET()
+async def protected(ctx: Context):
+    return Reply(ok=True)
+
+@HTTP.Before(protected)
 def check_auth(ctx: Context):
     if not ctx.cookies.get("session"):
         return Reply(error="Unauthorized"), 401
-
-@HTTP.GET()
-@HTTP.Before(check_auth)
-async def protected(ctx: Context):
-    return Reply(ok=True)
 ```
 
 ## After
@@ -356,13 +356,13 @@ async def protected(ctx: Context):
 After handlers run following the main handler. Return value is ignored:
 
 ```python
-def log_request(ctx: Context):
-    print(f"Request from {ctx.clientIp}")
-
 @HTTP.GET()
-@HTTP.After(log_request)
 async def tracked(ctx: Context):
     return Reply(ok=True)
+
+@HTTP.After(tracked)
+def log_request(ctx: Context):
+    print(f"Request from {ctx.clientIp}")
 ```
 
 ---
